@@ -3,7 +3,7 @@
 ## 1. Problème
 - Les étudiants en informatique savent coder, tester et analyser des données, mais on leur demande de l'expérience pour être recrutés.
 - Les TPE et PME ont des besoins IT ponctuels (automatiser un reporting, créer un petit site), sans budget pour un prestataire.
-- *Preuves de terrain : à compléter avec les résultats des entretiens.*
+- **Preuves de terrain** : étude exploratoire auprès d'étudiants et de dirigeants de PME (décembre 2026). *Résultats à compléter.*
 
 ## 2. Personas
 - **Étudiant L2/L3 en informatique** (cible prioritaire) : projets scolaires, pas d'expérience professionnelle, candidatures sans réponse.
@@ -33,7 +33,7 @@ Notre différence : aucune plateforme étudiée ne combine missions IT courtes, 
 - **MVP** : formulaire de profil étudiant, catalogue de missions par niveau, candidature, validation manuelle par l'équipe.
 - **Technologies** : Next.js (interface), Supabase (base de données et connexion), Vercel (hébergement de l'application).
 - **Faisabilité technique** : technologies connues de l'équipe, déploiement possible en quelques jours pour un MVP.
-- **Site vitrine** : page statique hébergée sur GitHub Pages (lien à ajouter une fois en ligne).
+- **Site vitrine** : en ligne sur GitHub Pages : https://romuald12-crypto.github.io/skillbridge-esp/
 - **Contrainte** : le matching automatique et la messagerie viendront après le MVP.
 
 ## 8. Charge de travail sur deux ans
@@ -46,6 +46,7 @@ Notre différence : aucune plateforme étudiée ne combine missions IT courtes, 
 - Portfolio et historique des missions
 
 ## 9. Prochaines étapes
-- Confirmer le besoin auprès de 10 étudiants et 10 dirigeants.
+- Compléter les preuves de terrain avec les entretiens (étudiants et dirigeants).
+- Vérifier le taux de commission auprès des PME interrogées.
 - Développer le MVP.
 - Tester avec un premier groupe d'étudiants et de PME.
