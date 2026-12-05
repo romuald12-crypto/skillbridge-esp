@@ -1,38 +1,929 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SkillBridge</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SkillBridge | Le pont entre les étudiants et les PME</title>
+
+  <meta name="description" content="SkillBridge met en relation les étudiants en informatique et les PME autour de missions IT concrètes, adaptées aux compétences des étudiants.">
+
+  <meta name="theme-color" content="#071d49">
+
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; color: #0B2A4A; background: #FFF8EC; }
-    header { background: #0B2A4A; color: #fff; padding: 48px 24px; text-align: center; }
-    header h1 { margin: 0; font-size: 56px; }
-    header p { font-size: 20px; color: #FFC93C; }
-    main { max-width: 800px; margin: 0 auto; padding: 32px 24px; line-height: 1.6; }
-    h2 { margin-top: 40px; }
-    img { width: 100%; border-radius: 12px; margin: 24px 0; }
-    .btn { display: inline-block; background: #1F6FEB; color: #fff; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+    :root {
+      --navy: #071d49;
+      --blue: #1769e8;
+      --blue-light: #eaf3ff;
+      --yellow: #ffc93c;
+      --green: #159b70;
+      --text: #172b4d;
+      --muted: #64748b;
+      --white: #ffffff;
+      --background: #f7faff;
+      --border: #e5eaf2;
+      --shadow: 0 15px 45px rgba(7, 29, 73, 0.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--background);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-content {
+      min-height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 850;
+      letter-spacing: -1.5px;
+      color: var(--navy);
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:not(.nav-button):hover {
+      color: var(--blue);
+    }
+
+    .nav-button {
+      background: var(--blue);
+      color: white;
+      padding: 11px 20px;
+      border-radius: 9px;
+      transition: 0.2s;
+    }
+
+    .nav-button:hover,
+    .btn-primary:hover {
+      background: #0c52c3;
+      transform: translateY(-2px);
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, #dceaff 0, transparent 30%),
+        linear-gradient(135deg, #f8fbff, #eaf3ff);
+      padding: 95px 0 85px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: white;
+      border: 1px solid #dce8fa;
+      padding: 8px 14px;
+      border-radius: 30px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .hero h1 {
+      font-size: clamp(39px, 5vw, 61px);
+      line-height: 1.1;
+      letter-spacing: -2.5px;
+      color: var(--navy);
+      margin-bottom: 23px;
+    }
+
+    .hero h1 span {
+      color: var(--blue);
+    }
+
+    .hero-description {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 23px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 750;
+      transition: 0.25s;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+      box-shadow: 0 8px 20px rgba(23,105,232,0.22);
+    }
+
+    .btn-secondary {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--navy);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .hero-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero-image {
+      position: relative;
+    }
+
+    .hero-image img {
+      width: 100%;
+      display: block;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      border: 5px solid white;
+    }
+
+    .image-caption {
+      position: absolute;
+      bottom: -17px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    /* SECTION GENERALE */
+
+    section {
+      scroll-margin-top: 95px;
+    }
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-label {
+      color: var(--blue);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(29px, 4vw, 39px);
+      color: var(--navy);
+      letter-spacing: -1.2px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* AVANTAGES */
+
+    .advantages {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .advantage-card {
+      background: white;
+      padding: 27px 23px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: 0.25s;
+    }
+
+    .advantage-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .icon {
+      width: 51px;
+      height: 51px;
+      display: grid;
+      place-items: center;
+      background: var(--blue-light);
+      color: var(--blue);
+      border-radius: 14px;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .advantage-card h3 {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .advantage-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* PUBLICS */
+
+    .audiences {
+      background: white;
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .audience-card {
+      padding: 35px;
+      border-radius: 19px;
+      border: 1px solid var(--border);
+    }
+
+    .student-card {
+      background: linear-gradient(145deg, #f0f5ff, #ffffff);
+    }
+
+    .company-card {
+      background: linear-gradient(145deg, #edfbf5, #ffffff);
+    }
+
+    .audience-card h3 {
+      font-size: 24px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .audience-card > p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .audience-card ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .audience-card li {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .student-card li::before {
+      content: "✓";
+      color: var(--blue);
+      margin-right: 10px;
+      font-weight: 900;
+    }
+
+    .company-card li::before {
+      content: "✓";
+      color: var(--green);
+      margin-right: 10px;
+      font-weight: 900;
+    }
+
+    /* FONCTIONNEMENT */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .step {
+      text-align: center;
+      padding: 25px 18px;
+    }
+
+    .step-number {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      background: var(--blue);
+      color: white;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 18px;
+      margin: 0 auto 20px;
+    }
+
+    .step h3 {
+      color: var(--navy);
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* PROJET */
+
+    .project {
+      background: linear-gradient(135deg, #071d49, #123b78);
+      color: white;
+    }
+
+    .project-content {
+      max-width: 760px;
+      text-align: center;
+      margin: auto;
+    }
+
+    .project h2 {
+      font-size: clamp(29px, 4vw, 40px);
+      margin-bottom: 20px;
+    }
+
+    .project p {
+      color: #d3def0;
+      margin-bottom: 27px;
+    }
+
+    .project .btn {
+      background: var(--yellow);
+      color: var(--navy);
+    }
+
+    .project .btn:hover {
+      background: #ffda72;
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #04132f;
+      color: white;
+      padding: 35px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-description {
+      color: #a9bad4;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      color: #d3def0;
+    }
+
+    .footer-links a:hover {
+      color: var(--yellow);
+    }
+
+    .copyright {
+      text-align: center;
+      color: #8ca0bf;
+      font-size: 12px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #233958;
+    }
+
+    /* ANIMATIONS */
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-grid {
+        animation: appear 0.8s ease both;
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .hero-text {
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .advantages {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .nav-content {
+        flex-direction: column;
+        padding: 15px 0;
+        gap: 13px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 12px;
+      }
+
+      .nav-button {
+        padding: 8px 12px;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .advantages,
+      .audience-grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .audience-card {
+        padding: 25px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <header>
-    <h1>SkillBridge</h1>
-    <p>La première mission IT, encadrée.</p>
-  </header>
+
+  <!-- NAVIGATION -->
+
+  <nav class="navbar">
+    <div class="container nav-content">
+
+      <a href="#" class="logo">
+        Skill<span>Bridge</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#accueil">Accueil</a>
+        <a href="#avantages">Avantages</a>
+        <a href="#fonctionnement">Fonctionnement</a>
+        <a href="#projet">Le projet</a>
+        <a href="https://github.com/romuald12-crypto/skillbridge-esp"
+           target="_blank" rel="noopener noreferrer"
+           class="nav-button">GitHub ↗</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ACCUEIL -->
+
   <main>
-    <p>SkillBridge met en relation des étudiants en informatique et des petites entreprises autour de missions IT courtes, adaptées à leur niveau.</p>
-    <img src="affiche-skillbridge.png" alt="Affiche SkillBridge">
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
 
-    <h2>Pour les étudiants</h2>
-    <p>Une première expérience concrète, encadrée par un mentor, et un portfolio enrichi.</p>
+        <div class="hero-text">
 
-    <h2>Pour les PME</h2>
-    <p>Des compétences IT ponctuelles, avec un cadre clair et des livrables validés.</p>
+          <div class="eyebrow">
+            Projet ESP · Innovation numérique
+          </div>
 
-    <h2>Le projet</h2>
-    <p>Projet ESP. Le code source, l'analyse concurrentielle et la présentation sont disponibles dans le dépôt.</p>
-    <p><a class="btn" href="https://github.com/romuald12-crypto/skillbridge-esp">Voir le dépôt GitHub</a></p>
+          <h1>
+            Les talents de demain,
+            <span>les opportunités d'aujourd'hui.</span>
+          </h1>
+
+          <p class="hero-description">
+            SkillBridge connecte les étudiants en informatique
+            aux PME à travers des missions IT concrètes,
+            adaptées à leurs compétences et à leur niveau.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#avantages" class="btn btn-primary">
+              Découvrir SkillBridge →
+            </a>
+
+            <a href="https://github.com/romuald12-crypto/skillbridge-esp"
+               target="_blank" rel="noopener noreferrer"
+               class="btn btn-secondary">
+              Voir le dépôt GitHub
+            </a>
+          </div>
+
+          <p class="hero-note">
+            Une première expérience professionnelle commence ici.
+          </p>
+
+        </div>
+
+        <div class="hero-image">
+
+          <img
+            src="affiche-skillbridge.png"
+            alt="Affiche de présentation du projet SkillBridge"
+            fetchpriority="high"
+          >
+
+          <div class="image-caption">
+            Le pont entre les étudiants et les PME
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AVANTAGES -->
+
+    <section class="section" id="avantages">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="section-label">Pourquoi SkillBridge ?</div>
+
+          <h2>Une nouvelle façon de connecter les talents</h2>
+
+          <p>
+            Nous facilitons la rencontre entre les compétences
+            des étudiants et les besoins informatiques des PME.
+          </p>
+        </div>
+
+        <div class="advantages">
+
+          <article class="advantage-card">
+            <div class="icon">🎯</div>
+            <h3>Missions ciblées</h3>
+            <p>
+              Des opportunités adaptées aux compétences
+              et au niveau de chaque étudiant.
+            </p>
+          </article>
+
+          <article class="advantage-card">
+            <div class="icon">💻</div>
+            <h3>Expérience concrète</h3>
+            <p>
+              Mettre en pratique ses connaissances
+              sur de véritables besoins informatiques.
+            </p>
+          </article>
+
+          <article class="advantage-card">
+            <div class="icon">📋</div>
+            <h3>Missions encadrées</h3>
+            <p>
+              Un objectif clair, des livrables définis
+              et un suivi de la collaboration.
+            </p>
+          </article>
+
+          <article class="advantage-card">
+            <div class="icon">🏆</div>
+            <h3>Compétences valorisées</h3>
+            <p>
+              Construire progressivement un portfolio
+              grâce aux expériences réalisées.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICS -->
+
+    <section class="section audiences">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="section-label">Deux publics, un objectif</div>
+
+          <h2>SkillBridge rassemble les bonnes compétences</h2>
+
+          <p>
+            Une plateforme pensée pour répondre aux besoins
+            des étudiants comme à ceux des entreprises.
+          </p>
+        </div>
+
+        <div class="audience-grid">
+
+          <article class="audience-card student-card">
+
+            <h3>🎓 Pour les étudiants</h3>
+
+            <p>
+              Transformez vos connaissances informatiques
+              en expériences professionnelles concrètes.
+            </p>
+
+            <ul>
+              <li>Accéder à des missions informatiques</li>
+              <li>Présenter ses compétences et ses projets</li>
+              <li>Postuler auprès des PME</li>
+              <li>Développer son expérience professionnelle</li>
+              <li>Enrichir son portfolio</li>
+            </ul>
+
+          </article>
+
+          <article class="audience-card company-card">
+
+            <h3>🏢 Pour les PME</h3>
+
+            <p>
+              Trouvez des étudiants motivés pour répondre
+              à vos besoins informatiques ponctuels.
+            </p>
+
+            <ul>
+              <li>Publier des missions informatiques</li>
+              <li>Définir les compétences recherchées</li>
+              <li>Consulter les candidatures</li>
+              <li>Sélectionner des profils adaptés</li>
+              <li>Suivre et valider les livrables</li>
+            </ul>
+
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FONCTIONNEMENT -->
+
+    <section class="section" id="fonctionnement">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="section-label">Simple et efficace</div>
+
+          <h2>Comment fonctionne SkillBridge ?</h2>
+
+          <p>
+            Quatre étapes pour transformer un besoin
+            informatique en expérience concrète.
+          </p>
+        </div>
+
+        <div class="steps">
+
+          <article class="step">
+            <div class="step-number">01</div>
+            <h3>Publication</h3>
+            <p>
+              Une PME publie une mission et précise
+              ses besoins informatiques.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">02</div>
+            <h3>Candidature</h3>
+            <p>
+              Les étudiants intéressés présentent
+              leurs compétences et leurs projets.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">03</div>
+            <h3>Collaboration</h3>
+            <p>
+              L'entreprise sélectionne un étudiant
+              et les deux parties échangent.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">04</div>
+            <h3>Validation</h3>
+            <p>
+              L'étudiant transmet ses livrables
+              et l'entreprise valide le travail.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJET -->
+
+    <section class="section project" id="projet">
+      <div class="container">
+
+        <div class="project-content">
+
+          <div class="section-label" style="color:#ffc93c">
+            Notre vision
+          </div>
+
+          <h2>
+            Construisons ensemble le pont
+            entre les talents et les entreprises.
+          </h2>
+
+          <p>
+            SkillBridge est un projet ESP qui ambitionne
+            de faciliter l'insertion professionnelle des étudiants
+            en informatique tout en accompagnant les PME
+            dans leurs besoins numériques.
+          </p>
+
+          <a
+            href="https://github.com/romuald12-crypto/skillbridge-esp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn">
+            Découvrir le projet sur GitHub ↗
+          </a>
+
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+
+      <div class="footer-content">
+
+        <div>
+          <a href="#" class="logo" style="color:white">
+            Skill<span>Bridge</span>
+          </a>
+
+          <p class="footer-description">
+            La première mission IT, encadrée.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#accueil">Accueil</a>
+          <a href="#avantages">Avantages</a>
+          <a href="#fonctionnement">Fonctionnement</a>
+
+          <a
+            href="https://github.com/romuald12-crypto/skillbridge-esp"
+            target="_blank"
+            rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+        </div>
+
+      </div>
+
+      <div class="copyright">
+        © 2026 SkillBridge — Projet ESP. Tous droits réservés.
+      </div>
+
+    </div>
+  </footer>
+
 </body>
 </html>
