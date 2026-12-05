@@ -30,9 +30,11 @@ Notre différence : aucune plateforme étudiée ne combine missions IT courtes, 
 - **À vérifier** : le taux sera ajusté après les entretiens avec les PME.
 
 ## 7. Faisabilité
-- **MVP** : formulaire de profil, catalogue de missions, candidature, validation manuelle.
-- **Technologies envisagées** : *à préciser (par exemple React, Node.js, base de données).*
-- **Site vitrine** : *lien à ajouter si le site est déployé sur GitHub Pages.*
+- **MVP** : formulaire de profil étudiant, catalogue de missions par niveau, candidature, validation manuelle par l'équipe.
+- **Technologies** : Next.js (interface), Supabase (base de données et connexion), Vercel (hébergement de l'application).
+- **Faisabilité technique** : technologies connues de l'équipe, déploiement possible en quelques jours pour un MVP.
+- **Site vitrine** : page statique hébergée sur GitHub Pages (lien à ajouter une fois en ligne).
+- **Contrainte** : le matching automatique et la messagerie viendront après le MVP.
 
 ## 8. Charge de travail sur deux ans
 - Profil étudiant et entreprise
