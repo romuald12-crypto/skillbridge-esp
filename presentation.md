@@ -24,7 +24,10 @@ Voir [analyse-concurrentielle.md](analyse-concurrentielle.md).
 Notre différence : aucune plateforme étudiée ne combine missions IT courtes, par niveau, avec mentor et grille de validation.
 
 ## 6. Modèle économique
-*À définir.* Hypothèse de départ : commission sur chaque mission, à préciser avec les chiffres.
+- **Source de revenus** : commission de 10 % sur chaque mission, payée par la PME.
+- **Exemple** : une mission facturée 300 € rapporte 30 € à SkillBridge ; l'étudiant reçoit 270 €.
+- **Pourquoi ce taux** : plus accessible que les plateformes existantes pour les TPE et PME, tout en finançant le mentorat et la validation.
+- **À vérifier** : le taux sera ajusté après les entretiens avec les PME.
 
 ## 7. Faisabilité
 - **MVP** : formulaire de profil, catalogue de missions, candidature, validation manuelle.
