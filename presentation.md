@@ -1,0 +1,46 @@
+# SkillBridge : la première mission IT, encadrée
+
+## 1. Problème
+- Les étudiants en informatique savent coder, tester et analyser des données, mais on leur demande de l'expérience pour être recrutés.
+- Les TPE et PME ont des besoins IT ponctuels (automatiser un reporting, créer un petit site), sans budget pour un prestataire.
+- *Preuves de terrain : à compléter avec les résultats des entretiens.*
+
+## 2. Personas
+- **Étudiant L2/L3 en informatique** (cible prioritaire) : projets scolaires, pas d'expérience professionnelle, candidatures sans réponse.
+- **Dirigeant de TPE/PME** (cible secondaire) : besoin ponctuel, faute de budget pour un prestataire.
+
+## 3. Solution
+SkillBridge propose quatre étapes pour chaque première mission :
+1. **Profil** : compétences et projets scolaires.
+2. **Mission par niveau** : missions adaptées au niveau de l'étudiant.
+3. **Mentor** : un professionnel cadre la mission et aide en cas de difficulté.
+4. **Validation** : le livrable est vérifié selon une grille fixée dès le départ, et ajouté au portfolio.
+
+## 4. Parcours utilisateur (exemple)
+Une PME compile ses ventes chaque semaine sous Excel. Un étudiant de 2e année automatise le rapport en Python. La PME gagne du temps, l'étudiant gagne sa première référence.
+
+## 5. Concurrence
+Voir [analyse-concurrentielle.md](analyse-concurrentielle.md).
+Notre différence : aucune plateforme étudiée ne combine missions IT courtes, par niveau, avec mentor et grille de validation.
+
+## 6. Modèle économique
+*À définir.* Hypothèse de départ : commission sur chaque mission, à préciser avec les chiffres.
+
+## 7. Faisabilité
+- **MVP** : formulaire de profil, catalogue de missions, candidature, validation manuelle.
+- **Technologies envisagées** : *à préciser (par exemple React, Node.js, base de données).*
+- **Site vitrine** : *lien à ajouter si le site est déployé sur GitHub Pages.*
+
+## 8. Charge de travail sur deux ans
+- Profil étudiant et entreprise
+- Catalogue et publication de missions
+- Matching par compétences et niveau
+- Mentorat et suivi
+- Validation des livrables
+- Messagerie
+- Portfolio et historique des missions
+
+## 9. Prochaines étapes
+- Confirmer le besoin auprès de 10 étudiants et 10 dirigeants.
+- Développer le MVP.
+- Tester avec un premier groupe d'étudiants et de PME.
